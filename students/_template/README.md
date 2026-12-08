@@ -4,9 +4,18 @@
 **Base paper:** NeuralBandit (Allesiardo, Féraud & Bouneffouf, ICONIP 2014)
 
 ## 1. Summary
-Two or three sentences: what is your extension, in plain words?
+I extend NeuralBandit from classifying Forest Cover data to choosing which of 198 tools an LLM agent should call for a user request, using Qwen2.5-1.5B embeddings of the request as the context. I test whether fine tuning the LLM online with LoRA using only the bandit's feedback of yes or no will improve tool selection enough to justify the additional computational cost. I compare this approach against frozen LLM embeddings and with LinUCB, which is another exploration strategy, as well as testing these models under a drift setting where 40 new tools appear half way through the stream. 
 
 ## 2. What I changed vs. NeuralBandit
+**Input features:** NeuralBandit uses 94 features from the Forest Cover dataset. I instead turn each user request from the ToolE dataset to into a 1,536 degree embedding from the Qwen2.5-1.5B language model. 
+**Architecture:** Instead of one small MLP per action, a single shared head scores all 198 tools simultaneously. I added biases and initialized the
+output bias to −log(K−1), so that initial reward estimates are near 1/K and the head doesn't saturate.
+I used a single fixed configuration instead of the EXP3 committee over 15 configurations.
+**Representation learning (main extension):** The LLM encoder itself can be adapted online with LoRA (r = 8, α = 16), trained from the same bandit loss as the head, updated every 4 steps, and additionally an experiment testing updating weights only after a 10k round head warm up.
+**Update rule:** The same importance-weighted squared error on the chosen action, but optimized withAdam on mini-batches of 4 interactions instead of SGD after a single example.
+**Exploration:** ε-greedy is kept (γ = 0.05) following a grid search. I add LinUCB on PCA-128 features of the same frozen embeddings as a baseline.
+**Non-stationarity:** In introduce a new drift experiment: 40 tools are unavailable until round 50k and then appear (unavailable arms are masked).
+
 - What part of NeuralBandit did you modify or add (architecture, exploration, update rule, features, etc.)?
 - Which files hold the change?
 
