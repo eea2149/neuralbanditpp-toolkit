@@ -69,10 +69,33 @@ I used a single fixed configuration instead of the EXP3 committee over 15 config
 In both cases, the model only sees the reward for the action it chose, never the correct answer.
 
 ## 6. Results
-| Method | Metric (e.g. cumulative regret, average reward) | Mean ± std over seeds |
+
+ToolE, 198 tools, 100k rounds, 4 seeds (42, 0, 1, 2). Held-out accuracy is the greedy policy's
+accuracy on held-out requests; regret counts mistakes; new-tool accuracy is measured after 40 new
+tools appear at round 50k.
+
+| Method | Metric | Mean ± std over seeds |
 |---|---|---|
-| NeuralBandit (baseline) | | |
-| My Neural Bandit++ | | |
+| NeuralBandit (baseline): frozen LLM + ε-greedy | Held-out accuracy (%) | 12.5 ± 2.8 |
+| | Cumulative regret (×10³) | 91.2 ± 1.7 |
+| | New-tool accuracy (%) | 7.2 ± 5.7 |
+| My Neural Bandit++: online LoRA + ε-greedy | Held-out accuracy (%) | 12.8 ± 3.2 |
+| | Cumulative regret (×10³) | 90.9 ± 2.9 |
+| | New-tool accuracy (%) | 6.3 ± 8.0 |
+| My Neural Bandit++: LoRA with warm-up + ε-greedy | Held-out accuracy (%) | 13.1 ± 3.7 |
+| | Cumulative regret (×10³) | 91.4 ± 3.4 |
+| | New-tool accuracy (%) | 7.5 ± 4.8 |
+| LinUCB (frozen LLM) | Held-out accuracy (%) | **33.1 ± 1.1** |
+| | Cumulative regret (×10³) | **74.0 ± 0.9** |
+| | New-tool accuracy (%) | **20.2 ± 1.7** |
+
+LoRA costs about 35× more compute per round (19.7 vs. 0.56 ms) and 5.6 GB of GPU memory.
+
+![Held-out accuracy over 100k rounds](figures/fig_stationary_acc.png)
+
+The plot shows held-out accuracy over 100k rounds. Both LoRA versions stay at the same level as the
+frozen baseline, so adapting the LLM online did not help, while LinUCB, which explores more
+intelligently, reaches almost three times their accuracy.
 
 Add a plot (for example a regret curve) and say in one or two sentences what it shows.
 
