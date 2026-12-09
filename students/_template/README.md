@@ -60,7 +60,13 @@ I used a single fixed configuration instead of the EXP3 committee over 15 config
   - Quick test (`--quick`): about 10 minutes
 
 ## 5. Data
-Which dataset(s) did you use, and how did you turn them into a bandit problem (contexts, actions, rewards)?
+**ToolE** from the MetaTool benchmark (extension, 20,602 user requests)
+- **Context:** the user request, embedded with Qwen2.5-1.5B (1,536-d)
+- **Actions:** the 198 tools with at least 40 requests each
+- **Reward:** 1 if the chosen tool is the correct one, 0 otherwise
+- Split 80/20 into training requests (used as the bandit stream) and held-out requests (used to measure accuracy)
+
+In both cases, the model only sees the reward for the action it chose, never the correct answer.
 
 ## 6. Results
 | Method | Metric (e.g. cumulative regret, average reward) | Mean ± std over seeds |
