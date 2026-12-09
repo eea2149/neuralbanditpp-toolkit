@@ -29,7 +29,7 @@ I used a single fixed configuration instead of the EXP3 committee over 15 config
   the model can keep adapting as data changes. Adapting the LLM itself takes this one step further:
   not just the decision layer, but also the features, can change over time. I thought this to be especially
   relevant under the drift experiment, with new tools appearing and the model must learn the nature of their corresponding prompts.
-  - **Supervised learning showed there was room to improve.** With full labels, LoRA raised accuracy
+- **Supervised learning showed there was room to improve.** With full labels, LoRA raised accuracy
   from 81.8% to 85.7%, so better representations do exist. The question was whether bandit feedback
   is enough to find them.
 
