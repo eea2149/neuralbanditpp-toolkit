@@ -1,4 +1,4 @@
-# Erol Ayik (UNI): Neural Bandit++ extension
+# Erol Ayik (eea2149): Neural Bandit++ extension
 
 **Course:** Deep Learning for Data Science  
 **Base paper:** NeuralBandit (Allesiardo, Féraud & Bouneffouf, ICONIP 2014)
@@ -96,8 +96,6 @@ LoRA costs about 35× more compute per round (19.7 vs. 0.56 ms) and 5.6 GB of GP
 The plot shows held-out accuracy over 100k rounds. Both LoRA versions stay at the same level as the
 frozen baseline, so adapting the LLM online did not help, while LinUCB, which explores more
 intelligently, reaches almost three times their accuracy.
-
-Add a plot (for example a regret curve) and say in one or two sentences what it shows.
 
 ## 7. Limitations
 Where does your method fail, or what did you not test? Be specific.
