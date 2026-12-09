@@ -79,10 +79,10 @@ tools appear at round 50k.
 | NeuralBandit (baseline): frozen LLM + ε-greedy | Held-out accuracy (%) | 12.5 ± 2.8 |
 | | Cumulative regret (×10³) | 91.2 ± 1.7 |
 | | New-tool accuracy (%) | 7.2 ± 5.7 |
-| My Neural Bandit++: online LoRA + ε-greedy | Held-out accuracy (%) | 12.8 ± 3.2 |
+| Neural Bandit++: online LoRA + ε-greedy | Held-out accuracy (%) | 12.8 ± 3.2 |
 | | Cumulative regret (×10³) | 90.9 ± 2.9 |
 | | New-tool accuracy (%) | 6.3 ± 8.0 |
-| My Neural Bandit++: LoRA with warm-up + ε-greedy | Held-out accuracy (%) | 13.1 ± 3.7 |
+| Neural Bandit++: LoRA with warm-up + ε-greedy | Held-out accuracy (%) | 13.1 ± 3.7 |
 | | Cumulative regret (×10³) | 91.4 ± 3.4 |
 | | New-tool accuracy (%) | 7.5 ± 4.8 |
 | LinUCB (frozen LLM) | Held-out accuracy (%) | **33.1 ± 1.1** |
