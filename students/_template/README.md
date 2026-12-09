@@ -20,20 +20,46 @@ I used a single fixed configuration instead of the EXP3 committee over 15 config
 - Which files hold the change?
 
 ## 3. Why I expected it to help
-The reasoning or intuition behind the change. Cite any paper or idea it comes from.
+- **Frozen LLM embeddings:** Frozen LLM embeddings are not naturally suited for the tool selection task. Qwen2.5's embeddings capture general
+  meaning rather tha which tool a request needs. Two requests that need different tools might look substantially
+  similar to a frozen model. If the model could adjust its embeddings based on feedback, it should have a better ability to separate tools.
+- **LoRA's low computational cost:** Fine-tuning a 1.5B-parameter model online is computationally expensive, but LoRA
+  (Hu et al., 2022) trains only a small number of extra weights (about 1M here) while keeping the
+  original model fixed. This seemed to be a practical way to let the representation learn during the
+  bandit run.
+- **Alignment with NeuralBandit's main idea.** NeuralBandit (Allesiardo et al., 2014) uses neural networks so
+  the model can keep adapting as data changes. Adapting the LLM itself takes this one step further:
+  not just the decision layer, but also the features, can change over time. I thought this to be especially
+  relevant under the drift experiment, with new tools appearing and the model must learn the nature of their corresponding prompts.
+  - **Supervised learning showed there was room to improve.** With full labels, LoRA raised accuracy
+  from 81.8% to 85.7%, so better representations do exist. The question was whether bandit feedback
+  is enough to find them.
 
 ## 4. Setup and how to run my code
-- Python version and dependencies: see `requirements.txt`
+- Python version and dependencies: see `requirements.txt` (Python 3.10 or newer). A GPU is needed.
 - Install:
   ```bash
   pip install -r requirements.txt
   ```
 - Run (one command that reproduces your main result):
   ```bash
-  python <your_script>.py
+  python run_toole.py
   ```
-- Random seed(s) used:
-- Approximate run time:
+  This downloads the data (ToolE) and the model (Qwen2.5-1.5B), runs all the experiments from the
+  paper, and saves the results in `results/runs/`. Then, to make the figures and tables:
+  ```bash
+  python make_paper_figures.py --runs results/runs --out figures
+  ```
+  To check just the main result (LinUCB 33.1% vs. ε-greedy 12.5%) in about 15 minutes:
+  ```bash
+  python run_toole.py --exp frozen linucb
+  ```
+- Random seed(s) used: 42, 0, 1 and 2 for all bandit runs (results are averaged over these 4).
+  The train/test split uses seed 42.
+- Approximate run time (on one A100 GPU):
+  - Main result only (`--exp frozen linucb`): about 15 minutes
+  - Everything (`python run_toole.py`): about 10–12 hours, mostly the LoRA runs (about 30–40 minutes each)
+  - Quick test (`--quick`): about 10 minutes
 
 ## 5. Data
 Which dataset(s) did you use, and how did you turn them into a bandit problem (contexts, actions, rewards)?
