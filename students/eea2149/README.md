@@ -91,7 +91,7 @@ tools appear at round 50k.
 
 LoRA costs about 35× more compute per round (19.7 vs. 0.56 ms) and 5.6 GB of GPU memory.
 
-(![Held-out accuracy over 100k rounds](fig_stationary_acc.png))
+<img width="638" height="456" alt="image" src="https://github.com/user-attachments/assets/27ae2bfd-537c-4be0-aae5-53ada939ef67" />
 
 The plot shows held-out accuracy over 100k rounds. Both LoRA versions stay at the same level as the
 frozen baseline, so adapting the LLM online did not help, while LinUCB, which explores more
