@@ -112,4 +112,26 @@ intelligently, reaches almost three times their accuracy.
   reward model, optimization and embedding size, so not all of the gap can be credited to exploration.
 
 ## 8. References
-Papers, code or tutorials you used.
+**Papers**
+
+1. R. Allesiardo, R. Féraud, D. Bouneffouf. *A Neural Networks Committee for the Contextual Bandit
+   Problem.* ICONIP 2014, LNCS 8834, pp. 374–381. [doi:10.1007/978-3-319-12637-1_47](https://doi.org/10.1007/978-3-319-12637-1_47)
+2. P. Auer, N. Cesa-Bianchi, Y. Freund, R. E. Schapire. *The Nonstochastic Multiarmed Bandit Problem.*
+   SIAM J. Comput. 32(1), 2002. [doi:10.1137/S0097539701398375](https://doi.org/10.1137/S0097539701398375)
+3. E. J. Hu et al. *LoRA: Low-Rank Adaptation of Large Language Models.* ICLR 2022.
+4. Y. Huang et al. *MetaTool Benchmark for Large Language Models: Deciding Whether to Use Tools and
+   Which to Use.* ICLR 2024.
+5. L. Li, W. Chu, J. Langford, R. E. Schapire. *A Contextual-Bandit Approach to Personalized News
+   Article Recommendation.* WWW 2010. [doi:10.1145/1772690.1772758](https://doi.org/10.1145/1772690.1772758)
+6. Y. Qin et al. *ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs.* ICLR 2024.
+7. Qwen Team. *Qwen2.5 Technical Report.* [arXiv:2412.15115](https://arxiv.org/abs/2412.15115), 2024.
+8. T. Schick et al. *Toolformer: Language Models Can Teach Themselves to Use Tools.* NeurIPS 2023.
+9. S. Yu et al. *OLIVIA: Online Learning via Inference-time Action Adaptation for Decision Making in
+   LLM ReAct Agents.* [arXiv:2605.11169](https://arxiv.org/abs/2605.11169), 2026.
+10. D. Zhou, L. Li, Q. Gu. *Neural Contextual Bandits with UCB-based Exploration.* ICML 2020.
+
+**Code, data and tools**
+
+- MetaTool / ToolE dataset: [github.com/HowieHwong/MetaTool](https://github.com/HowieHwong/MetaTool)
+- Qwen2.5-1.5B-Instruct: [huggingface.co/Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
+- Hugging Face Transformers and PEFT (LoRA), PyTorch, scikit-learn (Forest Cover Type dataset and PCA)
